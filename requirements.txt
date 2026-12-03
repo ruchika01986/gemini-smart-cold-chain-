@@ -1,5 +1,5 @@
 Flask
 google-genai
 python-dotenv
-gunicorn
 requests
+gunicorn
