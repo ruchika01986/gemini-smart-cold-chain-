@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172554;
+}
+
+header {
+    background: #102a43;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header p {
+    margin-top: 10px;
+}
+
+.demo {
+    display: inline-block;
+    margin-top: 12px;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    margin-top: 10px;
+    color: #64748b;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.card h2 {
+    margin: 18px 0;
+    color: #087f8c;
+}
+
+.card p {
+    color: #64748b;
+}
+
+.panel {
+    margin-top: 25px;
+}
+
+.panel p {
+    margin: 12px 0;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin: 12px 0;
+}
+
+button {
+    padding: 12px 22px;
+    background: #087f8c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #065f68;
+}
+
+#answer {
+    background: #f1f5f9;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 7px;
+    white-space: pre-wrap;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+#spoilage-section {
+    margin-top: 25px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+}
+
+#spoilage-section h2 {
+    color: #087f8c;
+    margin-bottom: 12px;
+}
+
+#spoilage-section label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+#spoilage-section input,
+#spoilage-section select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#spoilage-section button {
+    margin-top: 20px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #087f8c;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#spoilage-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f0f5f8;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}

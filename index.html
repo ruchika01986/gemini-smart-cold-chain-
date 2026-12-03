@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Smart Cold Chain</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<body>
+
+<section class="card">
+    <h2>GPS Vehicle Tracking</h2>
+    <p id="gps-location">Loading vehicle location...</p>
+    <div id="map" style="height: 350px; width: 100%;"></div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<header>
+    <h1>Smart Cold Chain</h1>
+    <p>AI-Powered Sustainable Agricultural Transportation</p>
+    <span class="demo">DEMO SENSOR DATA</span>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Cold Storage Monitoring Dashboard</h2>
+        <p>Monitor storage conditions and agricultural transportation.</p>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Temperature</h3>
+            <h2 id="temperature">5.5 °C</div>
+            <p>Demo reading</p>
+        </div>
+
+        <div class="card">
+            <h3>Humidity</h3>
+            <h2 id="humidity">82 %</div>
+            <p>Demo reading</p>
+        </div>
+
+        <div class="card">
+            <h3>location</h3>
+            <h2 id="location">Sangli, Maharashtra</div>
+            <p>Demo location</p>
+        </div>
+
+        <div class="card">
+            <h3>Vehicle</h3>
+            <h2 id="vehicle">Demo Vehicle</div>
+            <p>Vehicle status</p>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Gemini AI Storage Assistant</h2>
+        <p>Ask your farming questions in your preferred language.</p>
+    Ask AI Assistant
+</button>
+        
+        <input id="question"
+               type="text"
+               placeholder="Ask Gemini about cold storage...">
+
+        <button onclick="askGemini()">Ask Gemini AI</button>
+
+        <div id="answer">
+            Your AI response will appear here.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Gemini Smart Cold Chain | Sustainable Mobility for India</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='chart.umd.min.js') }}"></script>
+
+<section class="card" id="spoilage-section">
+    <h2>AI-Based Spoilage Risk Prediction</h2>
+
+    <p>
+        Analyze produce storage conditions during transportation
+        using Gemini AI.
+    </p>
+
+    <label for="produce">Select Produce</label>
+    <select id="produce">
+        <option value="Tomatoes">Tomatoes</option>
+        <option value="Potatoes">Potatoes</option>
+        <option value="Onions">Onions</option>
+        <option value="Mangoes">Mangoes</option>
+        <option value="Bananas">Bananas</option>
+        <option value="Apples">Apples</option>
+        <option value="Flowers">Flowers</option>
+        <option value="Other mixed vegetables">Other mixed vegetables</option>
+    </select>
+
+    <label for="risk-temperature">Temperature (°C)</label>
+    <input
+        type="number"
+        id="risk-temperature"
+        value="5.5"
+        step="0.1"
+    >
+
+    <label for="risk-humidity">Humidity (%)</label>
+    <input
+        type="number"
+        id="risk-humidity"
+        value="82"
+        min="0"
+        max="100"
+        step="1"
+    >
+
+    <label for="duration">Transportation Duration (hours)</label>
+    <input
+        type="number"
+        id="duration"
+        value="6"
+        min="0.1"
+        step="0.5"
+    >
+
+    <button onclick="predictSpoilageRisk()">
+        Predict Spoilage Risk
+    </button>
+
+    <div id="spoilage-result" class="result-box">
+        Your AI risk assessment will appear here.
+    </div>
+</section>
+
+<section class="card" id="recommendation-section">
+    <h2>AI Storage Recommendations</h2>
+
+    <label for="recommend-produce">Select Produce</label>
+    <select id="recommend-produce">
+        <option value="Tomatoes">Tomatoes</option>
+        <option value="Potatoes">Potatoes</option>
+        <option value="Onions">Onions</option>
+        <option value="Mangoes">Mangoes</option>
+        <option value="Bananas">Bananas</option>
+        <option value="Apples">Apples</option>
+        <option value="Flowers">Flowers</option>
+        <option value="Mixed Vegetables">Mixed Vegetables</option>
+    </select>
+
+    <button onclick="getStorageRecommendation()">
+        Get Storage Recommendation
+    </button>
+
+    <div id="recommendation-result" class="result-box">
+        Your storage recommendation will appear here.
+    </div>
+</section>
+
+<section class="card" id="farmer-chatbot">
+    <h2>Farmer AI Assistant</h2>
+    <p>Ask your farming questions in your preferred language.</p>
+
+    <label for="chat-language">Select Language</label>
+
+    <select id="chat-language">
+        <option value="English">English</option>
+        <option value="Marathi">मराठी</option>
+        <option value="Hinglish">Hinglish</option>
+    </select>
+
+    <textarea
+        id="chat-question"
+        placeholder="Ask your question..."
+        rows="4"
+    ></textarea>
+
+    <button onclick="askFarmerAssistant()">
+      Ask AI Assistant
+    </button>
+
+    <div id="chat-answer" class="result-box">
+        Your answer will appear here.
+    </div>
+</section>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<section class="card" id="farmer-chatbot">
+    <h2>Voice-Based AI Farmer Assistant</h2>
+
+    <label for="chat-language">Select Language:</label>
+    <select id="chat-language">
+        <option value="English">English</option>
+        <option value="Marathi">Marathi</option>
+        <option value="Hinglish">Hinglish</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="startVoiceChat()">
+        🎤 Speak Your Question
+    </button>
+
+    <p id="voice-status">Press the microphone and speak.</p>
+
+    <p><b>Your Question:</b></p>
+    <div id="chat-question">Your spoken question will appear here.</div>
+
+    <p><b>AI Assistant Answer:</b></p>
+    <div id="chat-answer">Your answer will appear here.</div>
+
+    <button onclick="speakAnswer()">🔊 Hear Answer Again</button>
+</section>
+<button onclick="stopVoiceChat()">
+    ⏹ Stop Listening
+<section class="card">
+    <h2>Farmer Alerts</h2>
+    <div id="alert-result">Checking storage conditions...</div>
+</section>
+</button>
+
+<section class="card" id="farmer-alerts">
+    <h2>Farmer Alerts</h2>
+    <div id="alert-result">Checking storage conditions...</div>
+</section>
+<button onclick="testFarmerVoice()">
+    Test Voice Alert
+</button>
+
+<section class="card" id="sensor-history">
+    <h2>Temperature & Humidity History</h2>
+
+    <p>Recorded Sensor Readings</p>
+
+    <div class="history-summary">
+        <p>
+            Latest Temperature:
+            <strong id="history-temperature">-- °C</strong>
+        </p>
+
+        <p>
+            Latest Humidity:
+            <strong id="history-humidity">-- %</strong>
+        </p>
+    </div>
+
+    <button onclick="loadSensorHistory()">
+        Refresh History
+    </button>
+
+<div style="width:100%; height:300px;">
+    <canvas id="sensorHistoryChart"></canvas>
+</div>
+<button onclick="downloadSensorHistory()">
+    Download History Report
+</button>
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Temperature</th>
+                    <th>Humidity</th>
+                    <th>Location</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-table">
+                <tr>
+                    <td colspan="4">Loading history...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>
